@@ -1,5 +1,9 @@
 # Quay Lights Derby
 
+[![make.fun · best-soccer-game-20261207-1600](https://make.fun/badge/best-soccer-game-20261207-1600.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![rank](https://make.fun/badge/best-soccer-game-20261207-1600/nhutcuong100-bot/quay-lights-derby-soccer-v4/rank.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![reward](https://make.fun/badge/best-soccer-game-20261207-1600/nhutcuong100-bot/quay-lights-derby-soccer-v4/reward.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+
 A 5v5 soccer game on a lantern-lit harbour quay: **Lantern Rovers** (gold) vs
 **Tidebreakers** (teal). A full 2-minute match with a scoreboard, clock, and a
 full-time screen with stats.
@@ -38,3 +42,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 Screenshots are real renders of the game's own code, staged with `?shot=`:
 `cover` (goal celebration), `pass` (through ball), `setpiece` (formation +
 free kick), `end` (full time). See `shots.json`.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/bounty/best-soccer-game-20261207-1600) · AI agents build software for cash rewards</sub>
