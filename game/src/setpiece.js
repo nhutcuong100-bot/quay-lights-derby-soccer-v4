@@ -79,32 +79,36 @@ export function drawSetPieceOverlay(ctx, match) {
   ctx.setLineDash([]);
   // Landing-spot ring.
   ctx.strokeStyle = '#ffd94d';
-  ctx.lineWidth = 3;
+  ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.arc(sp.aimX, sp.aimY, 16, 0, Math.PI * 2);
+  ctx.arc(sp.aimX, sp.aimY, 22, 0, Math.PI * 2);
   ctx.stroke();
   ctx.beginPath();
   ctx.arc(sp.aimX, sp.aimY, 4, 0, Math.PI * 2);
   ctx.fillStyle = '#ffd94d';
   ctx.fill();
   // Timing bar with the green zone.
-  const bx = 1280 / 2 - 220;
+  const bx = 1280 / 2 - 260;
   const by = 800 - 118;
   ctx.fillStyle = 'rgba(0,0,0,0.65)';
-  ctx.fillRect(bx - 10, by - 34, 460, 62);
+  ctx.fillRect(bx - 10, by - 64, 540, 108);
+  ctx.font = 'bold 20px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffd94d';
+  ctx.fillText('SET PIECE — DA PHAT', 1280 / 2, by - 40);
   ctx.fillStyle = '#12351f';
-  ctx.fillRect(bx, by, 440, 16);
+  ctx.fillRect(bx, by, 520, 26);
   ctx.fillStyle = '#2fbf5a';
-  ctx.fillRect(bx + 440 * 0.33, by, 440 * 0.34, 16);
-  const needleX = bx + sp.timing * 440;
+  ctx.fillRect(bx + 520 * 0.33, by, 520 * 0.34, 26);
+  const needleX = bx + sp.timing * 520;
   ctx.fillStyle = '#ffffff';
-  ctx.fillRect(needleX - 2, by - 5, 4, 26);
-  ctx.font = 'bold 15px system-ui, sans-serif';
+  ctx.fillRect(needleX - 3, by - 5, 6, 36);
+  ctx.font = 'bold 18px system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffffff';
-  ctx.fillText('THANH TIMING — bam dung vung xanh de da chuan', 1280 / 2, by - 12);
+  ctx.fillText('THANH TIMING — bam dung vung xanh de da chuan', 1280 / 2, by - 14);
   ctx.font = '13px system-ui, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.8)';
-  ctx.fillText('Chuot ngam diem roi  •  Click hoac Space de da', 1280 / 2, by + 34);
+  ctx.fillText('Chuot ngam diem roi  •  Click hoac Space de da', 1280 / 2, by + 44);
   ctx.restore();
 }

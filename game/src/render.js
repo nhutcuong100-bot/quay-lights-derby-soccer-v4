@@ -112,14 +112,20 @@ function drawPlayer(ctx, p, isControlled, isBallCarrier) {
     ctx.arc(p.x, p.y, 20, 0, Math.PI * 2);
     ctx.stroke();
   }
-  // Name + stamina number under the disc — readable in a screenshot.
+  // Name + stamina label under the disc — readable in a screenshot.
   ctx.font = 'bold 11px system-ui, sans-serif';
   ctx.fillStyle = 'rgba(0,0,0,0.55)';
-  const label = `${p.name} ${Math.round(p.stamina)}`;
+  const label = `${p.name} · STAMINA ${Math.round(p.stamina)}`;
   const w = ctx.measureText(label).width + 8;
   ctx.fillRect(p.x - w / 2, p.y + 18, w, 14);
   ctx.fillStyle = '#ffffff';
   ctx.fillText(label, p.x, p.y + 29);
+  // Stamina bar under the label: green >50, yellow 25-50, red <25.
+  const staminaFrac = Math.max(0, Math.min(1, p.stamina / 100));
+  ctx.fillStyle = 'rgba(0,0,0,0.55)';
+  ctx.fillRect(p.x - 15, p.y + 34, 30, 4);
+  ctx.fillStyle = staminaFrac > 0.5 ? '#2fbf5a' : staminaFrac >= 0.25 ? '#f2b705' : '#e5484d';
+  ctx.fillRect(p.x - 15, p.y + 34, 30 * staminaFrac, 4);
   ctx.restore();
 }
 
@@ -225,24 +231,24 @@ function drawGoalBanner(ctx, match) {
   const team = TEAMS[match.lastScoringTeam ?? 'LAN'];
   ctx.save();
   ctx.fillStyle = 'rgba(0,0,0,0.45)';
-  ctx.fillRect(0, 210, VIEW_W, 190);
+  ctx.fillRect(0, 96, VIEW_W, 140);
   ctx.textAlign = 'center';
   ctx.font = 'bold 92px system-ui, sans-serif';
   ctx.fillStyle = '#ffd94d';
   ctx.strokeStyle = 'rgba(0,0,0,0.6)';
   ctx.lineWidth = 6;
-  ctx.strokeText('GOAL!', VIEW_W / 2, 310);
-  ctx.fillText('GOAL!', VIEW_W / 2, 310);
+  ctx.strokeText('GOAL!', VIEW_W / 2, 190);
+  ctx.fillText('GOAL!', VIEW_W / 2, 190);
   ctx.font = 'bold 26px system-ui, sans-serif';
   ctx.fillStyle = '#ffffff';
   ctx.fillText(
     `${scorer ? scorer.name : 'Lantern Rovers'} scores for ${team.name}`,
     VIEW_W / 2,
-    352,
+    222,
   );
   ctx.font = '18px system-ui, sans-serif';
   ctx.fillStyle = '#ffd94d';
-  ctx.fillText('Khan gia nhay len an mung!', VIEW_W / 2, 382);
+  ctx.fillText('Khan gia nhay len an mung!', VIEW_W / 2, 246);
   ctx.restore();
 }
 
@@ -255,45 +261,52 @@ function drawFormationScreen(ctx, match, demoSetPiece) {
     drawPlayer(ctx, p, false, false);
   }
   ctx.globalAlpha = 1;
+  // Dark overlay FIRST so the set-piece vignette drawn below stays bright.
+  ctx.fillStyle = 'rgba(4,12,16,0.72)';
+  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   if (demoSetPiece) {
     // A free-kick vignette on the dimmed pitch: aim ring + timing bar.
+    // Placed in the empty band below the formation cards (cards end y=410)
+    // so the aim ring is never hidden behind a card.
     const fx = PITCH.x + PITCH.w * 0.72;
-    const fy = PITCH.y + PITCH.h * 0.62;
+    const fy = PITCH.y + PITCH.h * 0.82;
     ctx.setLineDash([8, 7]);
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.moveTo(fx, fy);
-    ctx.lineTo(fx + 130, fy - 90);
+    ctx.lineTo(fx + 120, fy - 40);
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.strokeStyle = '#ffd94d';
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.arc(fx + 130, fy - 90, 16, 0, Math.PI * 2);
+    ctx.arc(fx + 120, fy - 40, 22, 0, Math.PI * 2);
     ctx.stroke();
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
     ctx.arc(fx, fy, 7, 0, Math.PI * 2);
     ctx.fill();
+    ctx.font = 'bold 16px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffd94d';
+    ctx.fillText('DA PHAT — NGAM + TIMING', VIEW_W / 2, VIEW_H - 180);
     ctx.fillStyle = 'rgba(0,0,0,0.7)';
-    ctx.fillRect(VIEW_W / 2 - 230, VIEW_H - 168, 460, 50);
+    ctx.fillRect(VIEW_W / 2 - 260, VIEW_H - 168, 520, 56);
     ctx.strokeStyle = 'rgba(255,255,255,0.8)';
     ctx.lineWidth = 1.5;
-    ctx.strokeRect(VIEW_W / 2 - 230, VIEW_H - 168, 460, 50);
+    ctx.strokeRect(VIEW_W / 2 - 260, VIEW_H - 168, 520, 56);
     ctx.fillStyle = '#1d5c33';
-    ctx.fillRect(VIEW_W / 2 - 220, VIEW_H - 138, 440, 14);
+    ctx.fillRect(VIEW_W / 2 - 250, VIEW_H - 138, 500, 20);
     ctx.fillStyle = '#2fbf5a';
-    ctx.fillRect(VIEW_W / 2 - 220 + 440 * 0.33, VIEW_H - 138, 440 * 0.34, 14);
+    ctx.fillRect(VIEW_W / 2 - 250 + 500 * 0.33, VIEW_H - 138, 500 * 0.34, 20);
     ctx.fillStyle = '#ffffff';
-    ctx.fillRect(VIEW_W / 2 - 6, VIEW_H - 143, 4, 24);
-    ctx.font = 'bold 13px system-ui, sans-serif';
+    ctx.fillRect(VIEW_W / 2 - 6, VIEW_H - 143, 4, 30);
+    ctx.font = 'bold 16px system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ffd94d';
     ctx.fillText('THANH TIMING — vung xanh = da chuan', VIEW_W / 2, VIEW_H - 146);
   }
-  ctx.fillStyle = 'rgba(4,12,16,0.72)';
-  ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   ctx.restore();
 
   ctx.save();
@@ -396,6 +409,8 @@ export function render(ctx, match, crowd, demoSetPiece) {
   if (match.phase === 'setpiece') drawSetPieceOverlay(ctx, match);
   drawScoreboard(ctx, match);
   if (match.phase === 'goal') drawGoalBanner(ctx, match);
+  // Redraw the ball on top of the banner so it stays visible mid-pitch.
+  if (match.phase === 'goal') drawBall(ctx, match.ball);
   // Controls hint, small, bottom-left above the ticker.
   ctx.save();
   ctx.font = '13px system-ui, sans-serif';
